@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye STEM Yarışması | Başvuru</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f7f9ff;
+      --card: rgba(255,255,255,.78);
+      --text: #172033;
+      --muted: #67728a;
+      --blue: #1a237e;
+      --purple: #6a1b9a;
+      --cyan: #00d4ff;
+      --gold: #f7c948;
+      --border: rgba(26,35,126,.14);
+      --shadow: 0 24px 70px rgba(20, 28, 75, .16);
+      --input: rgba(255,255,255,.88);
+    }
+
+    body.dark {
+      --bg: #080b18;
+      --card: rgba(15,20,40,.76);
+      --text: #f6f8ff;
+      --muted: #aeb8d4;
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 24px 80px rgba(0,0,0,.42);
+      --input: rgba(255,255,255,.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,212,255,.22), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(106,27,154,.22), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .dna-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .35;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle, rgba(0,212,255,.45) 2px, transparent 3px),
+        radial-gradient(circle, rgba(106,27,154,.38) 2px, transparent 3px);
+      background-size: 58px 58px, 58px 58px;
+      background-position: 0 0, 29px 29px;
+      transform: rotate(-12deg) scale(1.2);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 18px 0 8px;
+    }
+
+    .topbar {
+      min-height: 92px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 28px 28px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px 14px 210px;
+      position: relative;
+    }
+
+    .logo-notch {
+      position: absolute;
+      left: 18px;
+      top: -2px;
+      transform: translateY(-2px);
+      width: 170px;
+      height: 90px;
+      border-radius: 0 0 26px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: visible;
+    }
+
+    .top-logo-glass {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+
+    body.dark .top-logo-glass,
+    body.dark .form-logo-box {
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(255,255,255,.52);
+      box-shadow:
+        inset 0 0 22px rgba(255,255,255,.35),
+        0 14px 34px rgba(255,255,255,.10),
+        0 18px 44px rgba(0,0,0,.28);
+      backdrop-filter: blur(18px);
+    }
+
+    .top-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.18));
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1rem, 2.2vw, 1.45rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.dark .brand h1 {
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      font-size: .72rem;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: .25s;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover { transform: translateY(-2px); }
+
+    main {
+      width: min(1180px, calc(100% - 28px));
+      margin: 22px auto 0;
+      flex: 1;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 24px;
+      padding-bottom: 24px;
+    }
+
+    .hero, .form-card {
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 34px;
+      min-height: 620px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--blue);
+      background: rgba(0,212,255,.12);
+      border: 1px solid rgba(0,212,255,.26);
+      font-weight: 900;
+      font-size: .74rem;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    body.dark .badge { color: #fff; }
+
+    .hero h2 {
+      margin: 28px 0 14px;
+      font-size: clamp(2rem, 4.8vw, 4.1rem);
+      line-height: .95;
+      letter-spacing: -2px;
+      font-weight: 900;
+    }
+
+    .hero h2 span {
+      display: block;
+      color: var(--purple);
+    }
+
+    body.dark .hero h2 span { color: var(--cyan); }
+
+    .hero-text {
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 600;
+      max-width: 520px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .cat {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      background: rgba(255,255,255,.38);
+    }
+
+    body.dark .cat { background: rgba(255,255,255,.06); }
+
+    .cat i {
+      color: var(--purple);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    body.dark .cat i { color: var(--gold); }
+
+    .cat strong {
+      display: block;
+      font-size: .82rem;
+      margin-bottom: 4px;
+    }
+
+    .cat small {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .form-card { padding: 28px; }
+
+    .form-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .form-logo-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: visible;
+      padding: 6px;
+    }
+
+    .form-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,.20));
+    }
+
+    .form-head h3 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .form-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .form-group { margin-bottom: 15px; }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 900;
+      font-size: .72rem;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    body.dark label { color: var(--cyan); }
+
+    input, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      outline: none;
+      background: var(--input);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      transition: .22s;
+    }
+
+    input::placeholder { color: rgba(103,114,138,.68); }
+
+    select option {
+      background: #ffffff;
+      color: #172033;
+    }
+
+    body.dark select {
+      background-color: #141a31;
+      color: #ffffff;
+    }
+
+    body.dark select option {
+      background: #141a31;
+      color: #ffffff;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(0,212,255,.13);
+      transform: translateY(-1px);
+    }
+
+    .student-fields {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(0,212,255,.08), rgba(106,27,154,.08));
+      border: 1px dashed rgba(0,212,255,.36);
+    }
+
+    .student-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .student-count {
+      font-size: .7rem;
+      font-weight: 900;
+      color: var(--purple);
+      background: rgba(247,201,72,.18);
+      border: 1px solid rgba(247,201,72,.35);
+      padding: 8px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.dark .student-count { color: var(--gold); }
+
+    #inputsWrapper input { margin-bottom: 11px; }
+    #inputsWrapper input:last-child { margin-bottom: 0; }
+
+    .submit-btn {
+      margin-top: 18px;
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 17px 18px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .88rem;
+      font-weight: 900;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s;
+      box-shadow: 0 18px 34px rgba(26,35,126,.25);
+    }
+
+    .submit-btn:disabled {
+      opacity: .7;
+      cursor: wait;
+      transform: none;
+    }
+
+    #result-box {
+      display: none;
+      margin-top: 20px;
+      border-radius: 26px;
+      padding: 22px;
+      text-align: center;
+      border: 1px solid rgba(25,226,123,.35);
+      background: linear-gradient(145deg, rgba(25,226,123,.12), rgba(0,212,255,.08));
+    }
+
+    .success-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #19c970;
+      box-shadow: 0 12px 28px rgba(25,201,112,.3);
+      font-size: 1.35rem;
+    }
+
+    .success-title {
+      font-weight: 900;
+      color: #0a9b56;
+      margin-bottom: 8px;
+    }
+
+    #display-id {
+      font-size: clamp(2.1rem, 8vw, 3.2rem);
+      color: var(--blue);
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    body.dark #display-id { color: var(--gold); }
+
+    .note {
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    footer {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 0 0 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5,8,22,.64);
+      backdrop-filter: blur(14px);
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-content {
+      width: min(780px, 100%);
+      max-height: 94vh;
+      overflow: auto;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at top left, rgba(0,212,255,.18), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(106,27,154,.18), transparent 36%),
+        rgba(255,255,255,.94);
+      box-shadow: 0 34px 100px rgba(0,0,0,.36);
+      border: 1px solid rgba(255,255,255,.42);
+      padding: 22px;
+    }
+
+    body.dark .modal-content {
+      background:
+        radial-gradient(circle at top left, rgba(0,212,255,.20), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(247,201,72,.14), transparent 36%),
+        rgba(12,17,36,.96);
+    }
+
+    .team-card {
+      border-radius: 30px;
+      overflow: hidden;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(26,35,126,.12);
+    }
+
+    body.dark .team-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .team-card-top {
+      padding: 22px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .team-card-logo {
+      width: 94px;
+      height: 94px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.86);
+      padding: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .team-card-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .team-card-title h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .team-card-title p {
+      margin: 8px 0 0;
+      font-weight: 800;
+      opacity: .9;
+      font-size: .78rem;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .team-card-body {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+    }
+
+    .info-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-row {
+      border: 1px solid rgba(26,35,126,.12);
+      border-radius: 18px;
+      padding: 13px 14px;
+      background: rgba(255,255,255,.58);
+    }
+
+    body.dark .info-row {
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .info-row small {
+      display: block;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: .68rem;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .info-row strong {
+      color: var(--text);
+      font-size: .95rem;
+    }
+
+    .student-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-weight: 800;
+      line-height: 1.8;
+    }
+
+    .qr-panel {
+      border-radius: 24px;
+      border: 1px solid rgba(26,35,126,.12);
+      background: rgba(255,255,255,.76);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      text-align: center;
+    }
+
+    body.dark .qr-panel {
+      background: rgba(255,255,255,.86);
+    }
+
+    #qrCode {
+      background: #fff;
+      padding: 10px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-label {
+      margin-top: 12px;
+      color: #172033;
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .qr-links {
+      width: 100%;
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .qr-links a {
+      display: block;
+      text-decoration: none;
+      font-size: .72rem;
+      font-weight: 900;
+      color: var(--blue);
+      background: rgba(26,35,126,.07);
+      border: 1px solid rgba(26,35,126,.12);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .print-btn {
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+    }
+
+    .close-btn {
+      color: var(--text);
+      background: rgba(127,136,160,.18);
+      border: 1px solid var(--border);
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #teamModal, #teamModal * { visibility: visible !important; }
+      #teamModal {
+        position: absolute !important;
+        inset: 0 !important;
+        background: #fff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .modal-content {
+        box-shadow: none !important;
+        border: none !important;
+        max-height: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+      }
+      .modal-actions { display: none !important; }
+      .team-card { border: 1px solid #ddd !important; }
+    }
+
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+      .form-card { order: 1; }
+      .hero {
+        order: 2;
+        min-height: auto;
+      }
+      .team-card-body { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .dna-bg {
+        opacity: .22;
+        background-size: 72px 72px, 72px 72px;
+        background-position: 0 0, 36px 36px;
+        transform: rotate(-45deg) scale(1.35);
+      }
+
+      header {
+        width: calc(100% - 18px);
+        padding-top: 10px;
+      }
+
+      .topbar {
+        padding: 96px 14px 14px;
+        border-radius: 0 0 24px 24px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .logo-notch {
+        left: 50%;
+        transform: translate(-50%, -4px);
+        width: 170px;
+        height: 88px;
+      }
+
+      .brand h1 { font-size: 1.08rem; }
+
+      main {
+        width: calc(100% - 18px);
+        margin-top: 14px;
+      }
+
+      .hero, .form-card { border-radius: 26px; }
+      .hero { padding: 24px; }
+      .hero h2 { font-size: 2.35rem; }
+      .category-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 20px; }
+
+      .form-head {
+        align-items: center;
+        gap: 14px;
+      }
+
+      .form-logo-box {
+        width: 84px;
+        height: 84px;
+      }
+
+      .student-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .team-card-top {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dna-bg"></div>
+
+  <div class="page">
+    <header>
+      <div class="topbar">
+        <div class="logo-notch">
+          <div class="top-logo-glass">
+            <img src="https://raw.githubusercontent.com/serkantutuncu9/index/refs/heads/main/TR%20Stem%20%20-%20%C4%B0yile%C5%9Ftirilmi%C5%9F.png" alt="Türkiye STEM Yarışması Logosu" class="top-logo">
+          </div>
+        </div>
+
+        <div class="brand">
+          <h1>Türkiye STEM Yarışması</h1>
+          <p>Başvuru ve Kayıt Paneli</p>
+        </div>
+
+        <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge">
+          <i class="fa-solid fa-rocket"></i>
+          Yeni Başvuru
+        </div>
+
+        <h2>
+          Takımını
+          <span>yarışmaya hazırla.</span>
+        </h2>
+
+        <p class="hero-text">
+          Mentor, okul, kategori ve yarışmacı bilgilerini eksiksiz doldur.
+          Başvuru tamamlandığında takım numaran otomatik oluşturulur.
+        </p>
+
+        <div class="category-grid">
+          <div class="cat"><i class="fa-solid fa-robot"></i><strong>Mini Sumo</strong><small>1 öğrenci</small></div>
+          <div class="cat"><i class="fa-solid fa-tower-observation"></i><strong>Kağıt Kule</strong><small>3 öğrenci</small></div>
+          <div class="cat"><i class="fa-solid fa-paper-plane"></i><strong>Kağıt Roket</strong><small>2 öğrenci</small></div>
+          <div class="cat"><i class="fa-solid fa-route"></i><strong>Çizgi İzleyen</strong><small>2 öğrenci</small></div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="form-head">
+          <div class="form-logo-box">
+            <img src="https://raw.githubusercontent.com/serkantutuncu9/index/refs/heads/main/logo_yazisiz.png" alt="Türkiye STEM Yazısız Logo" class="form-logo">
+          </div>
+          <div>
+            <h3>Kayıt Formu</h3>
+            <p>Alanları doldur, başvuruyu tamamla.</p>
+          </div>
+        </div>
+
+        <form id="regForm">
+          <input type="hidden" name="action" value="register">
+
+          <div class="form-group">
+            <label for="mentor_adi"><i class="fas fa-chalkboard-teacher"></i> Mentör Adı Soyadı *</label>
+            <input type="text" name="mentor_adi" id="mentor_adi" required placeholder="Ad Soyad bilgisini giriniz">
+          </div>
+
+          <div class="form-group">
+            <label for="takim_adi"><i class="fas fa-users"></i> Takım Adı *</label>
+            <input type="text" name="takim_adi" id="takim_adi" required placeholder="Takım ismini yazınız">
+          </div>
+
+          <div class="form-group">
+            <label for="kurum"><i class="fas fa-school"></i> Okul / Kurum *</label>
+            <input type="text" name="kurum" id="kurum" required placeholder="Okulunuzun tam adı">
+          </div>
+
+          <div class="form-group">
+            <label for="kategoriSelect"><i class="fas fa-trophy"></i> Yarışma Kategorisi *</label>
+            <select name="kategori" id="kategoriSelect" required onchange="updateStudentFields()">
+              <option value="" disabled selected>Kategori seçiniz...</option>
+              <option value="Mini Sumo">Mini Sumo Yarışması (1 Öğrenci)</option>
+              <option value="Kagit Kule">Kağıt Kule Yarışması (3 Öğrenci)</option>
+              <option value="Kagit Roket">Kağıt Roket Yarışması (2 Öğrenci)</option>
+              <option value="Cizgi Izleyen">Çizgi İzleyen Yarışması (2 Öğrenci)</option>
+            </select>
+          </div>
+
+          <div id="studentContainer" class="student-fields">
+            <div class="student-title">
+              <label id="studentLabel"><i class="fa-solid fa-user-graduate"></i> Yarışmacı Öğrenci Bilgileri *</label>
+              <span class="student-count" id="studentCountText">0 öğrenci</span>
+            </div>
+            <div id="inputsWrapper"></div>
+          </div>
+
+          <button type="submit" id="subBtn" class="submit-btn">
+            <i class="fa-solid fa-check"></i>
+            Kaydı Tamamla
+          </button>
+        </form>
+
+        <div id="result-box">
+          <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="success-title">Kayıt Başarılı!</div>
+          <div id="display-id">-----</div>
+          <div class="note">Takım kartınızı yazdırabilir, QR klasörünü Drive’dan görüntüleyebilirsiniz.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Türkiye STEM Yarışması. Tüm hakları saklıdır.
+    </footer>
+  </div>
+
+  <div class="modal" id="teamModal">
+    <div class="modal-content">
+      <div class="team-card" id="printArea">
+        <div class="team-card-top">
+          <div class="team-card-logo">
+            <img src="https://raw.githubusercontent.com/serkantutuncu9/index/refs/heads/main/logo_yazisiz.png" alt="Türkiye STEM Logo">
+          </div>
+          <div class="team-card-title">
+            <h2>Takım Başvuru Kartı</h2>
+            <p>Türkiye STEM Yarışması</p>
+          </div>
+        </div>
+
+        <div class="team-card-body">
+          <div class="info-grid">
+            <div class="info-row">
+              <small>Takım No</small>
+              <strong id="cardTeamNo">-----</strong>
+            </div>
+
+            <div class="info-row">
+              <small>Takım Adı</small>
+              <strong id="cardTeamName">-----</strong>
+            </div>
+
+            <div class="info-row">
+              <small>Kategori</small>
+              <strong id="cardCategory">-----</strong>
+            </div>
+
+            <div class="info-row">
+              <small>Mentör Adı Soyadı</small>
+              <strong id="cardMentor">-----</strong>
+            </div>
+
+            <div class="info-row">
+              <small>Öğrenci / Öğrenciler</small>
+              <ol class="student-list" id="cardStudents"></ol>
+            </div>
+          </div>
+
+          <div class="qr-panel">
+            <div id="qrCode"></div>
+            <div class="qr-label">Takım Bilgi QR</div>
+            <div class="qr-links" id="qrLinks"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-btn close-btn" onclick="closeTeamModal()">
+          <i class="fa-solid fa-xmark"></i> Kapat
+        </button>
+        <button class="modal-btn print-btn" onclick="window.print()">
+          <i class="fa-solid fa-print"></i> Yazdır
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LOGO_YAZISIZ = "https://raw.githubusercontent.com/serkantutuncu9/index/refs/heads/main/logo_yazisiz.png";
+
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxv88q18pOyCwN5RKgIt4_vtEtICu7B5R-zcbRHhVDCY_421yRVWU2iiF1JmlUZ6far/exec";
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      const icon = document.querySelector('.theme-btn i');
+      const isDark = document.body.classList.contains('dark');
+
+      icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      localStorage.setItem('stem-theme', isDark ? 'dark' : 'light');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('stem-theme');
+
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark');
+        document.querySelector('.theme-btn i').className = 'fa-solid fa-sun';
+      }
+    });
+
+    function updateStudentFields() {
+      const kategori = document.getElementById('kategoriSelect').value;
+      const container = document.getElementById('studentContainer');
+      const wrapper = document.getElementById('inputsWrapper');
+      const countText = document.getElementById('studentCountText');
+
+      wrapper.innerHTML = '';
+
+      let count = 1;
+
+      if (kategori === "Kagit Kule") count = 3;
+      else if (kategori === "Kagit Roket" || kategori === "Cizgi Izleyen") count = 2;
+      else if (kategori === "Mini Sumo") count = 1;
+
+      container.style.display = 'block';
+      countText.textContent = count + ' öğrenci';
+
+      for (let i = 1; i <= count; i++) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = `ogrenci_${i}`;
+        input.id = `ogrenci_${i}`;
+        input.placeholder = `${i}. Öğrencinin Adı Soyadı`;
+        input.required = true;
+        wrapper.appendChild(input);
+      }
+    }
+
+    function getCategoryLabel(value) {
+      const map = {
+        "Mini Sumo": "Mini Sumo Yarışması",
+        "Kagit Kule": "Kağıt Kule Yarışması",
+        "Kagit Roket": "Kağıt Roket Yarışması",
+        "Cizgi Izleyen": "Çizgi İzleyen Yarışması"
+      };
+      return map[value] || value;
+    }
+
+    function openTeamCard(data) {
+      document.getElementById("cardTeamNo").innerText = data.teamNo;
+      document.getElementById("cardTeamName").innerText = data.teamName;
+      document.getElementById("cardCategory").innerText = getCategoryLabel(data.category);
+      document.getElementById("cardMentor").innerText = data.mentor;
+
+      const studentList = document.getElementById("cardStudents");
+      studentList.innerHTML = "";
+
+      data.students.forEach(student => {
+        const li = document.createElement("li");
+        li.textContent = student;
+        studentList.appendChild(li);
+      });
+
+      const qrText =
+`Türkiye STEM Yarışması
+Logo: ${LOGO_YAZISIZ}
+Takım No: ${data.teamNo}
+Takım Adı: ${data.teamName}
+Kategori: ${getCategoryLabel(data.category)}
+Mentör: ${data.mentor}
+Öğrenciler:
+${data.students.map((s, i) => `${i + 1}. ${s}`).join("\n")}`;
+
+      const qrBox = document.getElementById("qrCode");
+      qrBox.innerHTML = "";
+
+      new QRCode(qrBox, {
+        text: qrText,
+        width: 190,
+        height: 190,
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      const qrLinks = document.getElementById("qrLinks");
+      qrLinks.innerHTML = "";
+
+      addQrLink(qrLinks, data.qrKlasoru, "Drive QR Klasörü");
+      addQrLink(qrLinks, data.mentorQr, "Mentör QR");
+      addQrLink(qrLinks, data.ogrenci1Qr, "Öğrenci 1 QR");
+      addQrLink(qrLinks, data.ogrenci2Qr, "Öğrenci 2 QR");
+      addQrLink(qrLinks, data.ogrenci3Qr, "Öğrenci 3 QR");
+
+      document.getElementById("teamModal").classList.add("show");
+    }
+
+    function addQrLink(container, url, label) {
+      if (!url || String(url).startsWith("QR_HATA")) return;
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = label;
+      container.appendChild(a);
+    }
+
+    function closeTeamModal() {
+      document.getElementById("teamModal").classList.remove("show");
+    }
+
+    document.getElementById("teamModal").addEventListener("click", function(e) {
+      if (e.target.id === "teamModal") closeTeamModal();
+    });
+
+    const form = document.getElementById('regForm');
+    const btn = document.getElementById('subBtn');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+
+      const savedData = {
+        mentor: formData.get("mentor_adi"),
+        teamName: formData.get("takim_adi"),
+        category: formData.get("kategori"),
+        students: []
+      };
+
+      for (let i = 1; i <= 3; i++) {
+        const val = formData.get(`ogrenci_${i}`);
+        if (val) savedData.students.push(val);
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sisteme Kaydediliyor...';
+
+      fetch(scriptURL, {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(result => {
+        if (!result.success && result.error === "ALREADY_EXISTS") {
+          alert("⚠️ DİKKAT: Bu takım adı ile bu kategoride zaten bir kayıt mevcut!");
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> Kaydı Tamamla';
+          return;
+        }
+
+        if (result.success && result.message === "SUCCESS") {
+          const id = result.id;
+
+          savedData.teamNo = id;
+          savedData.qrKlasoru = result.qrKlasoru || "";
+          savedData.mentorQr = result.mentorQr || "";
+          savedData.ogrenci1Qr = result.ogrenci1Qr || "";
+          savedData.ogrenci2Qr = result.ogrenci2Qr || "";
+          savedData.ogrenci3Qr = result.ogrenci3Qr || "";
+
+          document.getElementById('display-id').innerText = id;
+          document.getElementById('result-box').style.display = 'block';
+
+          openTeamCard(savedData);
+
+          form.reset();
+          document.getElementById('studentContainer').style.display = 'none';
+
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-plus"></i> Yeni Kayıt Oluştur';
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        alert("❌ Kayıt sırasında bir hata oluştu: " + (result.error || "Bilinmeyen hata"));
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Tekrar Dene';
+      })
+      .catch(error => {
+        alert("🌐 Bağlantı hatası! İnternetinizi kontrol edip tekrar deneyin.");
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Tekrar Dene';
+      });
+    });
+  </script>
+</body>
+</html>
