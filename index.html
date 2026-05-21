@@ -170,8 +170,6 @@
       flex-shrink: 0;
     }
 
-    .theme-btn:hover { transform: translateY(-2px); }
-
     main {
       width: min(1180px, calc(100% - 28px));
       margin: 22px auto 0;
@@ -393,7 +391,6 @@
     body.dark .student-count { color: var(--gold); }
 
     #inputsWrapper input { margin-bottom: 11px; }
-    #inputsWrapper input:last-child { margin-bottom: 0; }
 
     .submit-btn {
       margin-top: 18px;
@@ -416,7 +413,6 @@
     .submit-btn:disabled {
       opacity: .7;
       cursor: wait;
-      transform: none;
     }
 
     #result-box {
@@ -438,7 +434,6 @@
       place-items: center;
       color: #fff;
       background: #19c970;
-      box-shadow: 0 12px 28px rgba(25,201,112,.3);
       font-size: 1.35rem;
     }
 
@@ -493,20 +488,14 @@
       max-height: 94vh;
       overflow: auto;
       border-radius: 34px;
-      background:
-        radial-gradient(circle at top left, rgba(0,212,255,.18), transparent 32%),
-        radial-gradient(circle at bottom right, rgba(106,27,154,.18), transparent 36%),
-        rgba(255,255,255,.94);
+      background: rgba(255,255,255,.94);
       box-shadow: 0 34px 100px rgba(0,0,0,.36);
       border: 1px solid rgba(255,255,255,.42);
       padding: 22px;
     }
 
     body.dark .modal-content {
-      background:
-        radial-gradient(circle at top left, rgba(0,212,255,.20), transparent 32%),
-        radial-gradient(circle at bottom right, rgba(247,201,72,.14), transparent 36%),
-        rgba(12,17,36,.96);
+      background: rgba(12,17,36,.96);
     }
 
     .team-card {
@@ -704,7 +693,6 @@
         padding: 0 !important;
       }
       .modal-actions { display: none !important; }
-      .team-card { border: 1px solid #ddd !important; }
     }
 
     @media (max-width: 920px) {
@@ -718,21 +706,8 @@
     }
 
     @media (max-width: 640px) {
-      .dna-bg {
-        opacity: .22;
-        background-size: 72px 72px, 72px 72px;
-        background-position: 0 0, 36px 36px;
-        transform: rotate(-45deg) scale(1.35);
-      }
-
-      header {
-        width: calc(100% - 18px);
-        padding-top: 10px;
-      }
-
       .topbar {
         padding: 96px 14px 14px;
-        border-radius: 0 0 24px 24px;
         flex-direction: column;
         text-align: center;
       }
@@ -744,8 +719,6 @@
         height: 88px;
       }
 
-      .brand h1 { font-size: 1.08rem; }
-
       main {
         width: calc(100% - 18px);
         margin-top: 14px;
@@ -756,21 +729,6 @@
       .hero h2 { font-size: 2.35rem; }
       .category-grid { grid-template-columns: 1fr; }
       .form-card { padding: 20px; }
-
-      .form-head {
-        align-items: center;
-        gap: 14px;
-      }
-
-      .form-logo-box {
-        width: 84px;
-        height: 84px;
-      }
-
-      .student-title {
-        flex-direction: column;
-        align-items: flex-start;
-      }
 
       .team-card-top {
         flex-direction: column;
@@ -870,7 +828,7 @@
 
           <div id="studentContainer" class="student-fields">
             <div class="student-title">
-              <label id="studentLabel"><i class="fa-solid fa-user-graduate"></i> Yarışmacı Öğrenci Bilgileri *</label>
+              <label><i class="fa-solid fa-user-graduate"></i> Yarışmacı Öğrenci Bilgileri *</label>
               <span class="student-count" id="studentCountText">0 öğrenci</span>
             </div>
             <div id="inputsWrapper"></div>
@@ -898,7 +856,7 @@
 
   <div class="modal" id="teamModal">
     <div class="modal-content">
-      <div class="team-card" id="printArea">
+      <div class="team-card">
         <div class="team-card-top">
           <div class="team-card-logo">
             <img src="https://raw.githubusercontent.com/serkantutuncu9/index/refs/heads/main/logo_yazisiz.png" alt="Türkiye STEM Logo">
@@ -911,26 +869,10 @@
 
         <div class="team-card-body">
           <div class="info-grid">
-            <div class="info-row">
-              <small>Takım No</small>
-              <strong id="cardTeamNo">-----</strong>
-            </div>
-
-            <div class="info-row">
-              <small>Takım Adı</small>
-              <strong id="cardTeamName">-----</strong>
-            </div>
-
-            <div class="info-row">
-              <small>Kategori</small>
-              <strong id="cardCategory">-----</strong>
-            </div>
-
-            <div class="info-row">
-              <small>Mentör Adı Soyadı</small>
-              <strong id="cardMentor">-----</strong>
-            </div>
-
+            <div class="info-row"><small>Takım No</small><strong id="cardTeamNo">-----</strong></div>
+            <div class="info-row"><small>Takım Adı</small><strong id="cardTeamName">-----</strong></div>
+            <div class="info-row"><small>Kategori</small><strong id="cardCategory">-----</strong></div>
+            <div class="info-row"><small>Mentör Adı Soyadı</small><strong id="cardMentor">-----</strong></div>
             <div class="info-row">
               <small>Öğrenci / Öğrenciler</small>
               <ol class="student-list" id="cardStudents"></ol>
@@ -965,14 +907,12 @@
       document.body.classList.toggle('dark');
       const icon = document.querySelector('.theme-btn i');
       const isDark = document.body.classList.contains('dark');
-
       icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
       localStorage.setItem('stem-theme', isDark ? 'dark' : 'light');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedTheme = localStorage.getItem('stem-theme');
-
       if (savedTheme === 'dark') {
         document.body.classList.add('dark');
         document.querySelector('.theme-btn i').className = 'fa-solid fa-sun';
@@ -1014,6 +954,7 @@
         "Kagit Roket": "Kağıt Roket Yarışması",
         "Cizgi Izleyen": "Çizgi İzleyen Yarışması"
       };
+
       return map[value] || value;
     }
 
@@ -1110,8 +1051,21 @@ ${data.students.map((s, i) => `${i + 1}. ${s}`).join("\n")}`;
         method: 'POST',
         body: formData
       })
-      .then(res => res.json())
-      .then(result => {
+      .then(res => res.text())
+      .then(text => {
+        console.log("Apps Script cevabı:", text);
+
+        let result;
+
+        try {
+          result = JSON.parse(text);
+        } catch (err) {
+          alert("❌ Apps Script JSON dönmedi. Gelen cevap:\n\n" + text.slice(0, 700));
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Tekrar Dene';
+          return;
+        }
+
         if (!result.success && result.error === "ALREADY_EXISTS") {
           alert("⚠️ DİKKAT: Bu takım adı ile bu kategoride zaten bir kayıt mevcut!");
           btn.disabled = false;
@@ -1144,12 +1098,12 @@ ${data.students.map((s, i) => `${i + 1}. ${s}`).join("\n")}`;
           return;
         }
 
-        alert("❌ Kayıt sırasında bir hata oluştu: " + (result.error || "Bilinmeyen hata"));
+        alert("❌ Kayıt hatası:\n\n" + (result.error || "Bilinmeyen hata"));
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Tekrar Dene';
       })
       .catch(error => {
-        alert("🌐 Bağlantı hatası! İnternetinizi kontrol edip tekrar deneyin.");
+        alert("🌐 Bağlantı/CORS hatası:\n\n" + error.message);
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Tekrar Dene';
       });
